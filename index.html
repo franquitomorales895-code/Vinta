@@ -1,0 +1,71 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VINTA - Tu dinero, siempre a mano</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#171426;color:white;font-family:Arial,sans-serif}
+header{padding:22px;display:flex;align-items:center;gap:12px}
+.logo{background:#b8f36a;color:#171426;padding:12px 17px;border-radius:13px;font-weight:bold;font-size:25px}
+h1{font-size:25px;margin:0}
+main{max-width:480px;margin:auto;padding:20px}
+p{color:#bdb7ce}
+.card{background:#29233c;padding:25px;border-radius:20px;margin:20px 0}
+.small{font-size:14px;color:#c9c3d8}
+.balance{font-size:35px;color:#b8f36a;font-weight:bold;margin:12px 0}
+.actions{display:flex;gap:12px}
+button{border:0;border-radius:12px;padding:15px;font-size:16px;font-weight:bold;cursor:pointer;flex:1}
+.primary{background:#b8f36a;color:#171426}
+.secondary{background:#403650;color:white}
+input{width:100%;padding:14px;margin:12px 0;border-radius:10px;border:1px solid #655b77;background:#29233c;color:white}
+#result{color:#b8f36a;margin-top:15px}
+footer{text-align:center;color:#9d96ad;font-size:12px;padding:30px}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">V</div>
+<h1>VINTA</h1>
+</header>
+<main>
+<p>Tu dinero, siempre a mano.</p>
+<div class="card">
+<div class="small">Tu saldo disponible de demostración</div>
+<div class="balance" id="balance">$125.000</div>
+<div class="small">Pesos argentinos · Saldo ficticio</div>
+</div>
+<h3>¿Qué querés hacer?</h3>
+<div class="actions">
+<button class="primary" onclick="operation('Ingresar')">＋ Ingresar</button>
+<button class="secondary" onclick="operation('Retirar')">↗ Retirar</button>
+</div>
+<div id="panel"></div>
+<div id="result"></div>
+</main>
+<footer>VINTA · Argentina · Versión de demostración</footer>
+<script>
+let saldo=125000;
+function operation(tipo){
+document.getElementById('panel').innerHTML=`
+<div class="card">
+<h3>${tipo} dinero</h3>
+<p>Esta operación es una simulación.</p>
+<input id="monto" type="number" min="1" placeholder="Ingresá el monto en pesos">
+<button class="primary" onclick="confirmar('${tipo}')">Confirmar</button>
+</div>`;
+}
+function confirmar(tipo){
+let n=Number(document.getElementById('monto').value);
+if(!Number.isFinite(n)||n<=0){alert('Ingresá un monto válido');return}
+if(tipo==='Retirar'&&n>saldo){alert('Saldo insuficiente');return}
+saldo+=tipo==='Ingresar'?n:-n;
+document.getElementById('balance').textContent='$'+saldo.toLocaleString('es-AR');
+document.getElementById('panel').innerHTML='';
+document.getElementById('result').textContent='¡Movimiento de demostración realizado!';
+}
+</script>
+</body>
+</html>
